@@ -104,12 +104,15 @@ export async function POST(req: Request) {
    * Get problem + test cases
    */
   const problem =
-    await prisma.problem.findUnique({
+    await prisma.problem.findFirst({
       where: {
         id: Number(problemId),
+        publicationStatus: "PUBLISHED",
       },
       include: {
-        testCases: true,
+        testCases: {
+          orderBy: [{ ordinal: "asc" }, { createdAt: "asc" }],
+        },
       },
     });
 

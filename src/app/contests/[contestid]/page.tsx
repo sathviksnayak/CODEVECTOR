@@ -12,6 +12,13 @@ const getContest = cache(async (contestId: number) =>
     },
     include: {
       problems: {
+        where: {
+          problem: {
+            is: {
+              publicationStatus: "PUBLISHED",
+            },
+          },
+        },
         include: {
           problem: true,
         },

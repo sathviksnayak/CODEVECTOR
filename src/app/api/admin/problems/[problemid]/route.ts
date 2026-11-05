@@ -124,12 +124,23 @@ export async function PUT(
        * Create new test cases
        */
       await tx.testCase.createMany({
-        data: testCases.map((testCase: any) => ({
+        data: testCases.map((testCase: {
+          input: string;
+          output: string;
+          isHidden: boolean;
+        }, ordinal: number) => ({
           input: testCase.input,
           output: testCase.output,
           isHidden: Boolean(testCase.isHidden),
           problemId,
+          ordinal,
+          origin: "MANUAL",
         })),
+      });
+
+      await tx.problemSourceMapping.updateMany({
+        where: { problemId },
+        data: { contentManagedBySource: false },
       });
 
       return problem;

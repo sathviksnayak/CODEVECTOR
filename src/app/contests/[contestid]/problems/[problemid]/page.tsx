@@ -15,6 +15,11 @@ const getContestProblem = cache(
         problems: {
           where: {
             problemId,
+            problem: {
+              is: {
+                publicationStatus: "PUBLISHED",
+              },
+            },
           },
           include: {
             problem: {
@@ -23,6 +28,7 @@ const getContestProblem = cache(
                   where: {
                     isHidden: false,
                   },
+                  orderBy: [{ ordinal: "asc" }, { createdAt: "asc" }],
                 },
               },
             },

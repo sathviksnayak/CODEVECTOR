@@ -29,6 +29,13 @@ export async function GET(
         startTime: true,
         endTime: true,
         problems: {
+          where: {
+            problem: {
+              is: {
+                publicationStatus: "PUBLISHED",
+              },
+            },
+          },
           select: { problemId: true, points: true },
         },
       },

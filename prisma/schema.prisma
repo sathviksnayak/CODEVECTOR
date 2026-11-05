@@ -18,23 +18,33 @@ model User {
   contests    ContestParticipant[]
   submissions Submission[]
   hintUsages  ProblemHintUsage[]
+  importBatches ProblemImportBatch[]
 }
 
 model Problem {
-  id              Int              @id @default(autoincrement())
-  title           String
-  statement       String
-  difficulty      Difficulty
-  example         String
-  constraints     String
-  timeLimit       Int              @default(1000)
-  memoryLimit     Int              @default(256)
-  createdAt       DateTime         @default(now())
-  tags            String[]         @default([])
-  contestProblems ContestProblem[]
-  submissions     Submission[]
-  testCases       TestCase[]
-  hintUsages      ProblemHintUsage[]
+  id                 Int                       @id @default(autoincrement())
+  slug               String?                   @unique
+  title              String
+  statement          String
+  statementFormat    ProblemStatementFormat    @default(PLAIN_TEXT)
+  inputFormat        String?
+  outputFormat       String?
+  difficulty         Difficulty
+  example            String
+  constraints        String
+  timeLimit          Int                       @default(1000)
+  memoryLimit        Int                       @default(256)
+  publicationStatus  ProblemPublicationStatus  @default(PUBLISHED)
+  createdAt          DateTime                  @default(now())
+  tags               String[]                  @default([])
+  contestProblems    ContestProblem[]
+  submissions        Submission[]
+  testCases          TestCase[]
+  hintUsages         ProblemHintUsage[]
+  sourceMappings     ProblemSourceMapping[]
+  importRecords      ProblemImportRecord[]
+
+  @@index([publicationStatus, id])
 }
 
 model ProblemHintUsage {
@@ -125,15 +135,149 @@ model TestCase {
   input     String
   output    String
   isHidden  Boolean  @default(false)
+  ordinal   Int?
+  origin    TestCaseOrigin @default(MANUAL)
+  testGroup String?
   problemId Int
   createdAt DateTime @default(now())
   problem   Problem  @relation(fields: [problemId], references: [id])
+
+  @@unique([problemId, ordinal])
+  @@index([problemId, isHidden, ordinal])
+}
+
+model ProblemSource {
+  id          String                  @id @default(cuid())
+  key         String                  @unique
+  name        String
+  homepageUrl String?
+  createdAt   DateTime                @default(now())
+  updatedAt   DateTime                @updatedAt
+  mappings    ProblemSourceMapping[]
+  batches     ProblemImportBatch[]
+}
+
+model ProblemSourceMapping {
+  id                     String       @id @default(cuid())
+  sourceId               String
+  problemId              Int?
+  externalProblemId      String
+  sourceUrl              String?
+  sourceMetadata         Json?
+  licenseMetadata        Json?
+  payloadHash            String?      @db.VarChar(64)
+  contentManagedBySource Boolean      @default(true)
+  firstSeenAt            DateTime     @default(now())
+  lastSeenAt             DateTime     @default(now())
+  lastImportedAt         DateTime?
+  createdAt              DateTime     @default(now())
+  updatedAt              DateTime     @updatedAt
+
+  source        ProblemSource            @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+  problem       Problem?                 @relation(fields: [problemId], references: [id], onDelete: SetNull)
+  importRecords ProblemImportRecord[]
+
+  @@unique([sourceId, externalProblemId])
+  @@index([problemId])
+}
+
+model ProblemImportBatch {
+  id                 String                  @id @default(cuid())
+  sourceId           String
+  status             ProblemImportBatchStatus @default(RUNNING)
+  startedAt          DateTime                @default(now())
+  completedAt        DateTime?
+  totalRecords       Int                     @default(0)
+  successfulRecords  Int                     @default(0)
+  failedRecords      Int                     @default(0)
+  unsupportedRecords Int                     @default(0)
+  rejectedRecords    Int                     @default(0)
+  skippedRecords     Int                     @default(0)
+  executionMetadata  Json?
+  requestedByUserId  Int?
+  createdAt          DateTime                @default(now())
+
+  source      ProblemSource @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+  requestedBy User?         @relation(fields: [requestedByUserId], references: [id], onDelete: SetNull)
+  records     ProblemImportRecord[]
+
+  @@index([sourceId, startedAt])
+}
+
+model ProblemImportRecord {
+  id                String                    @id @default(cuid())
+  batchId           String
+  recordIndex       Int
+  externalProblemId String
+  mappingId         String?
+  problemId         Int?
+  status            ProblemImportRecordStatus @default(DISCOVERED)
+  eligibility       ProblemImportEligibility?
+  payloadHash       String                    @db.VarChar(64)
+  normalizedDraft   Json?
+  diagnostics       Json?
+  failureReason     String?
+  startedAt         DateTime                  @default(now())
+  completedAt       DateTime?
+  createdAt         DateTime                  @default(now())
+
+  batch   ProblemImportBatch   @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  mapping ProblemSourceMapping? @relation(fields: [mappingId], references: [id], onDelete: SetNull)
+  problem Problem?              @relation(fields: [problemId], references: [id], onDelete: SetNull)
+
+  @@unique([batchId, recordIndex])
+  @@index([batchId, status])
+  @@index([batchId, externalProblemId])
 }
 
 enum Difficulty {
   EASY
   MEDIUM
   HARD
+}
+
+enum ProblemPublicationStatus {
+  DRAFT
+  REVIEW
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ProblemStatementFormat {
+  PLAIN_TEXT
+  MARKDOWN
+}
+
+enum TestCaseOrigin {
+  MANUAL
+  SOURCE_PUBLIC
+  SOURCE_PRIVATE
+  GENERATED
+}
+
+enum ProblemImportBatchStatus {
+  RUNNING
+  COMPLETED
+  COMPLETED_WITH_ERRORS
+  FAILED
+  CANCELLED
+}
+
+enum ProblemImportRecordStatus {
+  DISCOVERED
+  NORMALIZED
+  VALIDATED
+  IMPORTED
+  UNSUPPORTED
+  REJECTED
+  SKIPPED
+  FAILED
+}
+
+enum ProblemImportEligibility {
+  READY
+  UNSUPPORTED
+  REJECTED
 }
 
 enum Verdict {

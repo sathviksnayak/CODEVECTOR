@@ -26,15 +26,17 @@ export async function POST(req: Request) {
     );
   }
 
-  const problem = await prisma.problem.findUnique({
+  const problem = await prisma.problem.findFirst({
     where: {
       id: Number(problemId),
+      publicationStatus: "PUBLISHED",
     },
     include: {
       testCases: {
         where: {
           isHidden: false,
         },
+        orderBy: [{ ordinal: "asc" }, { createdAt: "asc" }],
       },
     },
   });

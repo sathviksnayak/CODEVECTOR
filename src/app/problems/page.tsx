@@ -10,6 +10,9 @@ export const metadata: Metadata = {
 
 async function getProblems() {
   const data= prisma.problem.findMany({
+    where: {
+      publicationStatus: "PUBLISHED",
+    },
     orderBy: {
       id: "asc",
     },

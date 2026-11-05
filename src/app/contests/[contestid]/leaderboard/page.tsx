@@ -18,6 +18,13 @@ async function getLeaderboard(contestId: string) {
       startTime: true,
       endTime: true,
       problems: {
+        where: {
+          problem: {
+            is: {
+              publicationStatus: "PUBLISHED",
+            },
+          },
+        },
         select: { problemId: true, points: true },
       },
     },

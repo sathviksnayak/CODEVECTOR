@@ -67,10 +67,12 @@ export async function POST(req: Request) {
               input: string;
               output: string;
               isHidden: boolean;
-            }) => ({
+            }, ordinal: number) => ({
               input: testCase.input,
               output: testCase.output,
               isHidden: testCase.isHidden,
+              ordinal,
+              origin: "MANUAL",
             })
           ),
         },

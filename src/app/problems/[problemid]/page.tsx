@@ -6,15 +6,17 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 
 const getProblem = cache(async (problemId: number) =>
-  prisma.problem.findUnique({
+  prisma.problem.findFirst({
     where: {
       id: problemId,
+      publicationStatus: "PUBLISHED",
     },
     include: {
       testCases: {
         where: {
           isHidden: false,
         },
+        orderBy: [{ ordinal: "asc" }, { createdAt: "asc" }],
       },
     },
   })

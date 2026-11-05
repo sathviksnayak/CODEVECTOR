@@ -25,7 +25,9 @@ export default async function EditProblemPage({
       id: Number(problemid),
     },
     include: {
-      testCases: true,
+      testCases: {
+        orderBy: [{ ordinal: "asc" }, { createdAt: "asc" }],
+      },
     },
   });
 

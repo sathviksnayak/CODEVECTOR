@@ -18,7 +18,7 @@ Adapters should map source records to drafts, preserve source data under provena
 | `statement` | Yes | Original content plus its format (`plain-text` or `markdown`). Optional input/output/constraint sections are only for reliably separated source data; adapters must not rewrite the full content. |
 | `difficulty` | No | Internal `EASY`, `MEDIUM`, or `HARD`; omitted if no defensible mapping is available. |
 | `tags` | No | Normalized tags; absent does not invalidate a problem. |
-| `resourceLimits` | Yes | `timeLimitMs` in milliseconds and `memoryLimitBytes` in bytes. Values must be in the active judge range; whole-MiB memory precision is required for current compatibility. |
+| `resourceLimits` | Yes | `timeLimitMs` in milliseconds and `memoryLimitBytes` in bytes. Values must be safe integers within the active judge range; exact byte values are preserved. |
 | `judge` | Yes | Explicit execution mode. `STANDARD_IO`, `FILE_IO`, `INTERACTIVE`, and `SPECIAL_CHECKER` can be represented; only standard I/O is currently accepted by validation. |
 | `tests` | Yes | At least one exact input/expected-output string, with explicit visibility, zero-based order, and origin. |
 | `provenance` | Yes | A tagged `imported` or `manual` origin. Imported entries require a non-empty source platform and dataset name. Optional metadata is JSON-safe, not `any`. |
@@ -106,7 +106,7 @@ The values below come from `C:\datasets\code-contests\sample_problem.json`: titl
 }
 ```
 
-This example intentionally includes no license claim or original URL: neither is established by the inspected record. Its 512,000,000-byte memory limit is not an exact whole-MiB value, so the current compatibility validator reports it as unsupported pending an explicit conversion policy. The 200 generated tests are not expanded or included.
+This example intentionally includes no license claim or original URL: neither is established by the inspected record. Its 512,000,000-byte memory limit is preserved exactly and is within the judge's supported byte range. The 200 generated tests are not expanded or included.
 
 ## Extending the format
 

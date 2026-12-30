@@ -109,7 +109,10 @@ const submissions = user
 
   return (
     <ProblemPageContent
-      problem={problem}
+      problem={{
+        ...problem,
+        memoryLimitBytes: problem.memoryLimitBytes?.toString() ?? null,
+      }}
       submissions={submissions}
     />
   );

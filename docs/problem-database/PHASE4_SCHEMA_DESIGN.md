@@ -71,7 +71,7 @@ The current schema is PostgreSQL and uses Prisma's generated client in
 | Statement | `Problem.statement` | Reuse content; add format and optional separated input/output formats and file names if preserving canonical formatting is required. |
 | Difficulty | `Problem.difficulty` | Enum exists, but canonical difficulty is optional. Do not persist a missing rating as a fabricated enum value; review/assign it before creating the durable `Problem`. |
 | Time in ms | `Problem.timeLimit Int` | Compatible by value; validate against judge bounds before persistence. |
-| Memory in bytes | `Problem.memoryLimit Int` | The current judge consumes integer MB-style values. This field does not say whether values mean decimal MB or MiB. Define and document one conversion policy before importing; do not round source bytes. |
+| Memory in bytes | `Problem.memoryLimitBytes BigInt?` for imported exact limits; legacy `Problem.memoryLimit Int` remains unchanged | Exact imported byte limits are stored and passed to Docker as bytes. Existing/manual integer limits continue through the legacy MiB path. |
 | Tags | `Problem.tags String[]` | Reuse for canonical/display tags. Keep source-specific original tags in mapping metadata if they differ. |
 | Example / constraints | Required `Problem.example`, `Problem.constraints` | Existing APIs/pages expect these fields. CodeContests has a unified statement; preserve it in `statement`, and use empty legacy strings when no reliable split exists until the product model is deliberately evolved. |
 | Visibility | None | Add publication lifecycle state; imported records must not become public just because they were normalized or stored. |

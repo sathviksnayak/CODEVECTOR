@@ -45,6 +45,13 @@ Import `normalizeCodeContestsProblem` or `normalizeCodeContestsBatch` from
   the draft. Non-empty input or output file names are reported as unsupported
   by the current judge.
 
+Exact memory limits are stored in the additive nullable
+`Problem.memoryLimitBytes` field. Submission and run APIs send this value as a
+safe JSON integer; the judge uses Docker byte limits for both compilation and
+execution and compares RSS against the corresponding KiB threshold. Manually
+managed problems leave this field null and continue using `Problem.memoryLimit`
+unchanged.
+
 ## Diagnostics and compatibility
 
 Missing required title, statement, valid limits, or usable test cases produces
@@ -57,9 +64,8 @@ For example, the extracted
 `C:\datasets\code-contests\sample_problem.json` record normalizes to the title
 `1548_C. The Three Little Pigs`, slug `1548-c-the-three-little-pigs`, four
 source tests, and an exact 512,000,000-byte memory limit. Its validation reports
-`memory-limit-precision` as unsupported because the limit is not a whole MiB,
-and `missing-license` as a warning. The draft is still returned for inspection;
-it is not thereby approved for import.
+the memory limit as compatible with exact-byte execution, and `missing-license`
+as a source-metadata warning. The draft is still not thereby approved for import.
 
 Batch `unsupported` and `warnings` are diagnostic counts, with duplicate
 source-identity warnings added by duplicate identity key. They are not counts

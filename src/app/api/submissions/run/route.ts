@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { getUser } from "@/lib/getUser";
+import { createJudgeMemoryLimitPayload } from "@/lib/judge-memory-limit";
 
 export async function POST(req: Request) {
   const payload = await getUser();
@@ -45,6 +46,20 @@ export async function POST(req: Request) {
     return Response.json(
       { error: "Problem not found" },
       { status: 404 }
+    );
+  }
+
+  const memoryLimitPayload = createJudgeMemoryLimitPayload(
+    problem.memoryLimit,
+    problem.memoryLimitBytes
+  );
+  if (!memoryLimitPayload.ok) {
+    console.error(
+      `Invalid memory limit configured for problem ${problem.id}: ${memoryLimitPayload.error}`
+    );
+    return Response.json(
+      { error: "Problem has an invalid configured memory limit" },
+      { status: 500 }
     );
   }
 
@@ -95,7 +110,7 @@ export async function POST(req: Request) {
           code,
           testCases: formattedTestCases,
           timeLimit: problem.timeLimit,
-          memoryLimit: problem.memoryLimit,
+          ...memoryLimitPayload.payload,
         }),
       }
     );

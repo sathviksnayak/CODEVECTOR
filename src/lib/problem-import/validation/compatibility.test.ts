@@ -35,7 +35,7 @@ describe("validateJudgeCompatibility", () => {
     }
   });
 
-  it("rejects memory limits outside range and byte limits with conversion loss", () => {
+  it("rejects memory limits outside range and accepts exact byte values", () => {
     const tooSmall = validProblem();
     tooSmall.resourceLimits.memoryLimitBytes = 15 * 1024 * 1024;
     assert.ok(
@@ -44,13 +44,11 @@ describe("validateJudgeCompatibility", () => {
       )
     );
 
-    const precisionLoss = validProblem();
-    precisionLoss.resourceLimits.memoryLimitBytes = 512_000_000;
-    assert.ok(
-      validateJudgeCompatibility(precisionLoss).diagnostics.some(
-        (diagnostic) => diagnostic.code === "memory-limit-precision"
-      )
-    );
+    for (const bytes of [128_000_000, 256_000_000, 512_000_000]) {
+      const problem = validProblem();
+      problem.resourceLimits.memoryLimitBytes = bytes;
+      assert.equal(validateJudgeCompatibility(problem).compatible, true);
+    }
   });
 
   it("accepts an exactly representable memory limit", () => {

@@ -6,6 +6,7 @@ type Problem = {
   constraints: string;
   timeLimit: number;
   memoryLimit: number;
+  memoryLimitBytes: string | null;
 };
 
 export default function DescriptionTab({
@@ -99,7 +100,9 @@ export default function DescriptionTab({
           </p>
 
           <p className="mt-1 text-lg font-semibold">
-            {data.memoryLimit} MB
+            {data.memoryLimitBytes === null
+              ? `${data.memoryLimit} MB`
+              : `${data.memoryLimitBytes} bytes`}
           </p>
         </div>
       </section>

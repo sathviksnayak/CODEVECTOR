@@ -7,7 +7,7 @@ describe("validateProblemBatch", () => {
   it("counts mixed records, keeps diagnostics, and continues after malformed input", () => {
     const ready = validProblem();
     const unsupported = validProblem();
-    unsupported.resourceLimits.memoryLimitBytes = 512_000_000;
+    unsupported.resourceLimits.memoryLimitBytes = 1_024_000_000;
     const rejected = validProblem();
     rejected.title = "";
 
@@ -16,7 +16,7 @@ describe("validateProblemBatch", () => {
     assert.equal(result.ready, 1);
     assert.equal(result.unsupported, 1);
     assert.equal(result.rejected, 2);
-    assert.ok(result.diagnosticCounts["memory-limit-precision"] >= 1);
+    assert.ok(result.diagnosticCounts["memory-limit-out-of-range"] >= 1);
     assert.equal(result.records[2].index, 2);
     assert.equal(result.records[2].report.eligibility, "REJECTED");
   });

@@ -15,7 +15,7 @@ describe("normalizeCodeContestsProblem", () => {
   it("normalizes the first extracted problem", () => {
     const result = normalizeCodeContestsProblem(SAMPLE_RECORD);
 
-    assert.equal(result.validation.success, false);
+    assert.equal(result.validation.success, true);
     assert.ok(result.draft);
     assert.equal(result.draft?.title, "1548_C. The Three Little Pigs");
     assert.equal(result.draft?.provenance.kind, "imported");
@@ -88,7 +88,7 @@ describe("normalizeCodeContestsProblem", () => {
   it("includes canonical validator warnings when validation succeeds", () => {
     const result = normalizeCodeContestsProblem({
       ...SAMPLE_RECORD,
-      memory_limit_bytes: 512 * 1024 * 1024,
+      memory_limit_bytes: 512_000_000,
     });
 
     assert.equal(result.validation.success, true);
@@ -129,14 +129,58 @@ describe("normalizeCodeContestsProblem", () => {
     assert.ok(result.diagnostics.some((diagnostic) => diagnostic.code === "invalid-memory-limit"));
   });
 
+  it("accepts exact source byte limits without conversion", () => {
+    for (const bytes of [128_000_000, 256_000_000, 512_000_000]) {
+      const result = normalizeCodeContestsProblem({
+        ...SAMPLE_RECORD,
+        memory_limit_bytes: bytes,
+      });
+
+      assert.equal(result.draft?.resourceLimits.memoryLimitBytes, bytes);
+      assert.equal(result.validation.success, true);
+    }
+  });
+
   it("rejects malformed test cases", () => {
     const result = normalizeCodeContestsProblem({
       ...SAMPLE_RECORD,
-      public_tests: [{ input: "works" }],
+      private_tests: [{ input: "works" }],
     });
 
     assert.equal(result.validation.success, false);
     assert.ok(result.diagnostics.some((diagnostic) => diagnostic.code === "malformed-test-case"));
+  });
+
+  it("accepts empty input strings while preserving them exactly", () => {
+    const result = normalizeCodeContestsProblem({
+      ...SAMPLE_RECORD,
+      public_tests: [{ input: "", output: "" }],
+      private_tests: [],
+    });
+
+    assert.equal(result.draft?.tests[0].input, "");
+    assert.equal(result.draft?.tests[0].expectedOutput, "");
+    assert.equal(
+      result.diagnostics.some((diagnostic) => diagnostic.code === "malformed-test-case"),
+      false
+    );
+  });
+
+  it("rejects malformed public and private test collections", () => {
+    const result = normalizeCodeContestsProblem({
+      ...SAMPLE_RECORD,
+      public_tests: [{ input: "1", output: "1" }],
+      private_tests: [{ input: 1, output: "1" }],
+    });
+
+    assert.equal(result.validation.success, false);
+    assert.ok(
+      result.diagnostics.some(
+        (diagnostic) =>
+          diagnostic.code === "malformed-test-case" &&
+          diagnostic.path?.[0] === "private_tests"
+      )
+    );
   });
 
   it("marks file-based I/O as unsupported", () => {

@@ -94,7 +94,7 @@ function mapDiagnostic(
         ? diagnostic.code
         : stableStructuralCode(diagnostic, input),
     severity: diagnostic.kind === "fatal" ? "ERROR" : "WARNING",
-    category: "STRUCTURAL",
+    category: diagnostic.kind === "warning" ? "SOURCE_METADATA" : "STRUCTURAL",
     message: diagnostic.message,
     path: diagnostic.path,
   };

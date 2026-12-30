@@ -1,0 +1,1927 @@
+{
+  "sourceKey": "codevector-internal",
+  "sourceName": "CodeVector Original Problem Set",
+  "expectedNewProblems": 100,
+  "topicCounts": {
+    "impl": 10,
+    "array": 10,
+    "string": 10,
+    "sort": 8,
+    "binary": 8,
+    "two-pointers": 10,
+    "prefix": 8,
+    "greedy": 8,
+    "stack": 6,
+    "linked": 4,
+    "tree": 6,
+    "graph": 6,
+    "dp": 6
+  },
+  "difficultyCounts": {
+    "EASY": 30,
+    "MEDIUM": 50,
+    "HARD": 20
+  },
+  "batches": [
+    {
+      "batch": 1,
+      "verification": {
+        "referenceSolutions": "PASSED",
+        "negativeCase": "PASSED",
+        "persistence": "PENDING"
+      },
+      "problems": [
+        {
+          "externalId": "cv-impl-011",
+          "title": "Signed Digit Position Balance",
+          "topic": "impl",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-impl-012",
+          "title": "Circular Dial Walk Cost",
+          "topic": "impl",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-impl-013",
+          "title": "Standard Note Breakdown",
+          "topic": "impl",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-impl-014",
+          "title": "Reduced Gear Ratio",
+          "topic": "impl",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-impl-015",
+          "title": "Integer Squares in an Interval",
+          "topic": "impl",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-impl-016",
+          "title": "Modular Power with a Large Exponent",
+          "topic": "impl",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-impl-017",
+          "title": "Divisible by Exactly One",
+          "topic": "impl",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-impl-018",
+          "title": "Weighted Polynomial Residue",
+          "topic": "impl",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-impl-019",
+          "title": "Digit-Sum Residue Census",
+          "topic": "impl",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-impl-020",
+          "title": "Integer Right Triangles by Perimeter",
+          "topic": "impl",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "verification": {
+        "referenceSolutions": "PENDING",
+        "negativeCase": "PENDING",
+        "persistence": "PENDING"
+      },
+      "problems": [
+        {
+          "externalId": "cv-array-011",
+          "title": "Merge Calibrated Streams",
+          "topic": "array",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-array-012",
+          "title": "Best Circular Harvest Window",
+          "topic": "array",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-array-013",
+          "title": "Best Single Market Swing",
+          "topic": "array",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-array-014",
+          "title": "Count Balanced Safe Cuts",
+          "topic": "array",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-array-015",
+          "title": "Minimum Parity-Balancing Erasure",
+          "topic": "array",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-array-016",
+          "title": "Subarrays with Exactly K Labels",
+          "topic": "array",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-array-017",
+          "title": "Live Range-Sum Ledger",
+          "topic": "array",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-array-018",
+          "title": "Minimize the Largest Contiguous Load",
+          "topic": "array",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-array-019",
+          "title": "Longest Parity-Alternating Run",
+          "topic": "array",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-array-020",
+          "title": "Maximum Sum of K Separated Segments",
+          "topic": "array",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "verification": {
+        "referenceSolutions": "PENDING",
+        "negativeCase": "PENDING",
+        "persistence": "PENDING"
+      },
+      "problems": [
+        {
+          "externalId": "cv-string-011",
+          "title": "Canonicalize a Display Label",
+          "topic": "string",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-string-012",
+          "title": "First Single-Use Character",
+          "topic": "string",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-string-013",
+          "title": "Lexicographically Smallest Rotation",
+          "topic": "string",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-string-014",
+          "title": "Earliest Wildcard Anagram Window",
+          "topic": "string",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-string-015",
+          "title": "Nested Group Reversal",
+          "topic": "string",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-string-016",
+          "title": "Collapse ASCII Space Runs",
+          "topic": "string",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-string-017",
+          "title": "Letters Seen Exactly Once",
+          "topic": "string",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-string-018",
+          "title": "Shortest Covering Substring",
+          "topic": "string",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-string-019",
+          "title": "First Left Rotation Match",
+          "topic": "string",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-string-020",
+          "title": "Single-Occurrence Long Substrings",
+          "topic": "string",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "verification": {
+        "referenceSolutions": "PENDING",
+        "negativeCase": "PENDING",
+        "persistence": "PENDING"
+      },
+      "problems": [
+        {
+          "externalId": "cv-sort-011",
+          "title": "Ascending Integer Order",
+          "topic": "sort",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-sort-012",
+          "title": "Ranked Score Records",
+          "topic": "sort",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-sort-013",
+          "title": "Swaps to Unique Sorted Order",
+          "topic": "sort",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-sort-014",
+          "title": "Inversion Total and Order",
+          "topic": "sort",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-sort-015",
+          "title": "Groups Separated by Large Gaps",
+          "topic": "sort",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-sort-016",
+          "title": "Maximum Compatible Appointments",
+          "topic": "sort",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-sort-017",
+          "title": "Minimum Range-Cost Partition",
+          "topic": "sort",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-sort-018",
+          "title": "Triples Inside a Sum Band",
+          "topic": "sort",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-binary-011",
+          "title": "First Index at Least the Target",
+          "topic": "binary",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-binary-012",
+          "title": "Count Values in a Closed Range",
+          "topic": "binary",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "verification": {
+        "referenceSolutions": "PENDING",
+        "negativeCase": "PENDING",
+        "persistence": "PENDING"
+      },
+      "problems": [
+        {
+          "externalId": "cv-binary-013",
+          "title": "Integer Cube Root",
+          "topic": "binary",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-binary-014",
+          "title": "Minimum Daily Capacity",
+          "topic": "binary",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-binary-015",
+          "title": "Smallest Shared Output Threshold",
+          "topic": "binary",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-binary-016",
+          "title": "First Time Periodic Target Is Reached",
+          "topic": "binary",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-binary-017",
+          "title": "Minimum Shared Batch Size",
+          "topic": "binary",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-binary-018",
+          "title": "Earliest Balanced Load Time",
+          "topic": "binary",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-two-pointers-011",
+          "title": "Compact Sorted Neighbor Repeats",
+          "topic": "two-pointers",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-two-pointers-012",
+          "title": "Longest Budget-Bounded Window",
+          "topic": "two-pointers",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-two-pointers-013",
+          "title": "Shortest Window Reaching a Weight",
+          "topic": "two-pointers",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-two-pointers-014",
+          "title": "Count Stable-Range Windows",
+          "topic": "two-pointers",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 6,
+      "verification": {
+        "referenceSolutions": "PENDING",
+        "negativeCase": "PENDING",
+        "persistence": "PENDING"
+      },
+      "problems": [
+        {
+          "externalId": "cv-two-pointers-015",
+          "title": "Longest Window With Two Copies",
+          "topic": "two-pointers",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-two-pointers-016",
+          "title": "Closest Values From Two Shelves",
+          "topic": "two-pointers",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-two-pointers-017",
+          "title": "Shortest Positive Window Reaching a Goal",
+          "topic": "two-pointers",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-two-pointers-018",
+          "title": "Count Subarrays With Few Distinct Values",
+          "topic": "two-pointers",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-two-pointers-019",
+          "title": "Merge Ordered Event Streams",
+          "topic": "two-pointers",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-two-pointers-020",
+          "title": "Shortest Segment Covering Required Labels",
+          "topic": "two-pointers",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-prefix-011",
+          "title": "Range XOR Checkpoints",
+          "topic": "prefix",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-prefix-012",
+          "title": "Count Balanced Prefixes",
+          "topic": "prefix",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-prefix-013",
+          "title": "Subarrays With an Exact Total",
+          "topic": "prefix",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-prefix-014",
+          "title": "Longest Range With Divisible Sum",
+          "topic": "prefix",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 7,
+      "verification": {
+        "referenceSolutions": "PENDING",
+        "negativeCase": "PENDING",
+        "persistence": "PENDING"
+      },
+      "problems": [
+        {
+          "externalId": "cv-prefix-015",
+          "title": "Submatrix Total Queries",
+          "topic": "prefix",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-prefix-016",
+          "title": "Longest Equal Three-Symbol Range",
+          "topic": "prefix",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-prefix-017",
+          "title": "Count Ranges With Sum in an Interval",
+          "topic": "prefix",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-prefix-018",
+          "title": "Most Frequent Window Sum",
+          "topic": "prefix",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-greedy-011",
+          "title": "Minimum Charging Stops",
+          "topic": "greedy",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-greedy-012",
+          "title": "Maximum Nonoverlapping Bookings",
+          "topic": "greedy",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-greedy-013",
+          "title": "Minimum Platforms for Visitors",
+          "topic": "greedy",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-greedy-014",
+          "title": "Minimum Refills Along a Route",
+          "topic": "greedy",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-greedy-015",
+          "title": "Maximum Balanced Cargo Loads",
+          "topic": "greedy",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-greedy-016",
+          "title": "Minimum Removals to Distinct Intervals",
+          "topic": "greedy",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "verification": {
+        "referenceSolutions": "PENDING",
+        "negativeCase": "PENDING",
+        "persistence": "PENDING"
+      },
+      "problems": [
+        {
+          "externalId": "cv-greedy-017",
+          "title": "Minimum Cost to Raise Every Score",
+          "topic": "greedy",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-greedy-018",
+          "title": "Maximum Minimum Relay Distance",
+          "topic": "greedy",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-stack-011",
+          "title": "Balanced Rotation Markers",
+          "topic": "stack",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-stack-012",
+          "title": "Remove Adjacent Equal Pairs",
+          "topic": "stack",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-stack-013",
+          "title": "Largest Rectangle Under a Profile",
+          "topic": "stack",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-stack-014",
+          "title": "Well-Formed Delimiter Sequence",
+          "topic": "stack",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-stack-015",
+          "title": "Two-Stack Queue Simulator",
+          "topic": "stack",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-stack-016",
+          "title": "Sum of Subarray Minimums",
+          "topic": "stack",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-linked-011",
+          "title": "Lower Middle of a List",
+          "topic": "linked",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-linked-012",
+          "title": "Remove Every Matching Node",
+          "topic": "linked",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 9,
+      "verification": {
+        "referenceSolutions": "PENDING",
+        "negativeCase": "PENDING",
+        "persistence": "PENDING"
+      },
+      "problems": [
+        {
+          "externalId": "cv-linked-013",
+          "title": "Alternate-Ends List Reordering",
+          "topic": "linked",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-linked-014",
+          "title": "Reverse Complete Groups",
+          "topic": "linked",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-tree-011",
+          "title": "Height of a Preorder Tree",
+          "topic": "tree",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-tree-012",
+          "title": "BST Values in a Closed Range",
+          "topic": "tree",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-tree-013",
+          "title": "Sum of Binary Tree Leaves",
+          "topic": "tree",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-tree-014",
+          "title": "Validate Strict BST Order",
+          "topic": "tree",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-tree-015",
+          "title": "Binary Tree Diameter in Edges",
+          "topic": "tree",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-tree-016",
+          "title": "Nodes at Exact Distance",
+          "topic": "tree",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-graph-011",
+          "title": "Undirected Vertex Degrees",
+          "topic": "graph",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-graph-012",
+          "title": "Vertices Reachable from a Source",
+          "topic": "graph",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 10,
+      "verification": {
+        "referenceSolutions": "PENDING",
+        "negativeCase": "PENDING",
+        "persistence": "PENDING"
+      },
+      "problems": [
+        {
+          "externalId": "cv-graph-013",
+          "title": "Bipartite Graph Check",
+          "topic": "graph",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-graph-014",
+          "title": "Shortest Paths and Their Count",
+          "topic": "graph",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-graph-015",
+          "title": "Lexicographically Smallest Topological Order",
+          "topic": "graph",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-graph-016",
+          "title": "Minimum Arcs for Strong Connectivity",
+          "topic": "graph",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-dp-011",
+          "title": "Count One-or-Two-Step Climbs",
+          "topic": "dp",
+          "difficulty": "EASY",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-dp-012",
+          "title": "Fewest Coins for an Amount",
+          "topic": "dp",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-dp-013",
+          "title": "Longest Strictly Increasing Subsequence Length",
+          "topic": "dp",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-dp-014",
+          "title": "Grid Path Count with Blocks",
+          "topic": "dp",
+          "difficulty": "MEDIUM",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-dp-015",
+          "title": "Optimal Subset Value and Count",
+          "topic": "dp",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        },
+        {
+          "externalId": "cv-dp-016",
+          "title": "Matrix-Chain Minimum Multiplication Cost",
+          "topic": "dp",
+          "difficulty": "HARD",
+          "sampleTests": 2,
+          "hiddenTests": 5,
+          "warnings": [
+            "missing-license",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized",
+            "judge-output-whitespace-normalized"
+          ]
+        }
+      ]
+    }
+  ]
+}

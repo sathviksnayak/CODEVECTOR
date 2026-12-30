@@ -16,7 +16,7 @@ describe("problem eligibility", () => {
 
   it("classifies structurally valid but incompatible memory as UNSUPPORTED", () => {
     const problem = validProblem();
-    problem.resourceLimits.memoryLimitBytes = 512_000_000;
+    problem.resourceLimits.memoryLimitBytes = 1_024_000_000;
     const report = validateProblemDraft(problem);
     assert.equal(report.structural.valid, true);
     assert.equal(report.eligibility, "UNSUPPORTED");

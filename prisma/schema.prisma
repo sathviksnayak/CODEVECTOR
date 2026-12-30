@@ -19,6 +19,8 @@ model User {
   submissions Submission[]
   hintUsages  ProblemHintUsage[]
   importBatches ProblemImportBatch[]
+  reviewedProblems Problem[]          @relation("ProblemReviewedBy")
+  publishedProblems Problem[]         @relation("ProblemPublishedBy")
 }
 
 model Problem {
@@ -34,7 +36,18 @@ model Problem {
   constraints        String
   timeLimit          Int                       @default(1000)
   memoryLimit        Int                       @default(256)
+  /// Exact byte limit for imported problems; takes precedence over memoryLimit when set.
+  memoryLimitBytes   BigInt?
   publicationStatus  ProblemPublicationStatus  @default(PUBLISHED)
+  reviewStatus       ProblemReviewStatus       @default(UNREVIEWED)
+  reviewRevision     Int                       @default(0)
+  reviewedRevision   Int?
+  reviewChecklist    Json?
+  reviewedAt         DateTime?
+  reviewedByUserId   Int?
+  rejectionReason    String?
+  publishedAt        DateTime?
+  publishedByUserId  Int?
   createdAt          DateTime                  @default(now())
   tags               String[]                  @default([])
   contestProblems    ContestProblem[]
@@ -43,8 +56,11 @@ model Problem {
   hintUsages         ProblemHintUsage[]
   sourceMappings     ProblemSourceMapping[]
   importRecords      ProblemImportRecord[]
+  reviewedBy         User?                     @relation("ProblemReviewedBy", fields: [reviewedByUserId], references: [id], onDelete: SetNull)
+  publishedBy        User?                     @relation("ProblemPublishedBy", fields: [publishedByUserId], references: [id], onDelete: SetNull)
 
   @@index([publicationStatus, id])
+  @@index([publicationStatus, reviewStatus, id])
 }
 
 model ProblemHintUsage {
@@ -241,6 +257,12 @@ enum ProblemPublicationStatus {
   REVIEW
   PUBLISHED
   ARCHIVED
+}
+
+enum ProblemReviewStatus {
+  UNREVIEWED
+  APPROVED
+  REJECTED
 }
 
 enum ProblemStatementFormat {

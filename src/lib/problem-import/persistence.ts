@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
 import { prisma } from "@/lib/prisma";
+import { Prisma } from "@/generated/prisma/client";
 import type {
   ProblemImportBatchStatus,
   ProblemImportEligibility,
   ProblemImportRecordStatus,
-  Prisma,
 } from "@/generated/prisma/client";
 import {
   validateCodeVectorProblem,
@@ -195,7 +195,7 @@ function problemFields(
       : "",
     constraints: draft.statement.constraints ?? "",
     timeLimit: draft.resourceLimits.timeLimitMs,
-    memoryLimit: draft.resourceLimits.memoryLimitBytes / (1024 * 1024),
+    memoryLimitBytes: BigInt(draft.resourceLimits.memoryLimitBytes),
     tags: draft.tags ?? [],
   };
 }
@@ -435,6 +435,9 @@ export async function persistProblemImportRecord(
             problemId: true,
             payloadHash: true,
             contentManagedBySource: true,
+            problem: {
+              select: { publicationStatus: true },
+            },
           },
         });
 
@@ -448,6 +451,23 @@ export async function persistProblemImportRecord(
           mapping.payloadHash === payloadHash
         ) {
           status = "SKIPPED";
+          await tx.problemSourceMapping.update({
+            where: { id: mapping.id },
+            data: {
+              lastSeenAt: now,
+              sourceUrl,
+              sourceMetadata,
+              licenseMetadata,
+            },
+          });
+        } else if (mapping?.problem?.publicationStatus === "PUBLISHED") {
+          status = "SKIPPED";
+          attemptDiagnostics.push({
+            severity: "WARNING",
+            code: "published-source-update-needs-review",
+            message:
+              "Source changes were recorded but not applied because the problem is published",
+          });
           await tx.problemSourceMapping.update({
             where: { id: mapping.id },
             data: {
@@ -484,7 +504,16 @@ export async function persistProblemImportRecord(
           if (problemId !== undefined) {
             await tx.problem.update({
               where: { id: problemId },
-              data: fields,
+              data: {
+                ...fields,
+                reviewRevision: { increment: 1 },
+                reviewStatus: "UNREVIEWED",
+                reviewedRevision: null,
+                reviewChecklist: Prisma.DbNull,
+                reviewedAt: null,
+                reviewedBy: { disconnect: true },
+                rejectionReason: null,
+              },
             });
             await replaceTestCases(tx, problemId, draft);
           } else {

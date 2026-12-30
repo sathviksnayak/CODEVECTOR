@@ -19,6 +19,7 @@ type Problem = {
   constraints: string;
   timeLimit: number;
   memoryLimit: number;
+  memoryLimitBytes: string | null;
   testCases: TestCase[];
 };
 
@@ -48,6 +49,7 @@ export default function EditProblemForm({
   const [memoryLimit, setMemoryLimit] = useState(
     String(problem.memoryLimit)
   );
+  const [clearExactMemoryLimit, setClearExactMemoryLimit] = useState(false);
 
   const [testCases, setTestCases] = useState<TestCase[]>(
     problem.testCases.map((testCase) => ({
@@ -127,6 +129,7 @@ export default function EditProblemForm({
             constraints,
             timeLimit: Number(timeLimit),
             memoryLimit: Number(memoryLimit),
+            clearExactMemoryLimit,
             testCases,
           }),
         }
@@ -275,6 +278,27 @@ export default function EditProblemForm({
             className="w-full rounded-lg border border-gray-700 bg-gray-900 p-3 outline-none focus:border-blue-500"
             required
           />
+          {problem.memoryLimitBytes !== null && (
+            <div className="mt-3 space-y-2 text-sm text-gray-400">
+              <p>
+                Current exact imported limit: {problem.memoryLimitBytes} bytes.
+                It is preserved when saving unless you choose to replace it.
+              </p>
+              <label className="flex items-start gap-2">
+                <input
+                  type="checkbox"
+                  checked={clearExactMemoryLimit}
+                  onChange={(event) =>
+                    setClearExactMemoryLimit(event.target.checked)
+                  }
+                  className="mt-1"
+                />
+                <span>
+                  Replace the exact limit with the MiB value above.
+                </span>
+              </label>
+            </div>
+          )}
         </div>
       </div>
 

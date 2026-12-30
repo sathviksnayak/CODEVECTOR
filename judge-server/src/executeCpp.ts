@@ -2,6 +2,7 @@ import { exec } from "child_process";
 import { promisify } from "util";
 import path from "path";
 import fs from "fs/promises";
+import { resolveMemoryLimit } from "./memory-limits.js";
 
 const execAsync = promisify(exec);
 
@@ -13,6 +14,7 @@ export interface TestCase {
 export interface RunConstraints {
   timeLimit?: number; // milliseconds
   memoryLimit?: number; // MB
+  memoryLimitBytes?: number; // exact bytes
 }
 
 export interface TestResult {
@@ -47,7 +49,7 @@ export async function executeCppWithTestCases(
   constraints: RunConstraints = {}
 ) {
   const timeLimitMs = constraints.timeLimit ?? 2000;
-  const memoryLimitMb = constraints.memoryLimit ?? 256;
+  const memory = resolveMemoryLimit(constraints);
   const timeLimitSeconds = timeLimitMs / 1000;
 
   // Everything below is container-relative. jobDir is mounted
@@ -59,8 +61,6 @@ export async function executeCppWithTestCases(
   // measurement, which plain gcc:16.1.0 doesn't ship. Build this
   // once with judge.Dockerfile. Compile stage doesn't need it.
   const runImage = "cpp-judge:16.1.0";
-  const memoryLimitKb = memoryLimitMb * 1024;
-
   /*
    * Compile
    */
@@ -68,8 +68,7 @@ export async function executeCppWithTestCases(
     const compileCommand =
       `docker run --rm ` +
       `--network none ` +
-      `--memory=${memoryLimitMb}m ` +
-      `--memory-swap=${memoryLimitMb}m ` +
+      `${memory.dockerArguments} ` +
       `--cpus=1 ` +
       `--pids-limit=64 ` +
       `--cap-drop=ALL ` +
@@ -111,8 +110,7 @@ export async function executeCppWithTestCases(
     const runCommand =
       `docker run --rm ` +
       `--network none ` +
-      `--memory=${memoryLimitMb}m ` +
-      `--memory-swap=${memoryLimitMb}m ` +
+      `${memory.dockerArguments} ` +
       `--cpus=1 ` +
       `--pids-limit=64 ` +
       `--cap-drop=ALL ` +
@@ -151,7 +149,7 @@ export async function executeCppWithTestCases(
 
       if (executionTime >= timeLimitMs) {
         verdict = "TLE";
-      } else if (memoryUsed !== null && memoryUsed > memoryLimitKb) {
+      } else if (memoryUsed !== null && memoryUsed > memory.rssLimitKb) {
         // Docker's --memory can be soft-enforced (e.g. page cache
         // pressure reclaimed instead of an OOM kill), so don't rely
         // solely on exit code 137 — check the measured peak too.
@@ -189,7 +187,7 @@ export async function executeCppWithTestCases(
       } else if (error.code === 137) {
         // OOM-killed by Docker/the kernel
         verdict = "MLE";
-      } else if (memoryUsed !== null && memoryUsed > memoryLimitKb) {
+      } else if (memoryUsed !== null && memoryUsed > memory.rssLimitKb) {
         verdict = "MLE";
       } else if (error.code === "ERR_CHILD_PROCESS_STDIO_MAXBUFFER") {
         // Submission spammed stdout/stderr past MAX_OUTPUT_BYTES.

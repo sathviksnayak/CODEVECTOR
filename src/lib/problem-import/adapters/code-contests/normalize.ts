@@ -393,30 +393,35 @@ function collectDiagnostics(raw: CodeContestsProblemRecord): ValidationDiagnosti
     });
   }
 
-  const plainTestCases = Array.isArray(raw.public_tests)
-    ? raw.public_tests
-    : Array.isArray(raw.private_tests)
-      ? raw.private_tests
-      : [];
+  for (const collectionName of ["public_tests", "private_tests"] as const) {
+    const rawTests = raw[collectionName];
+    if (rawTests === undefined) {
+      continue;
+    }
 
-  for (const [index, testCase] of plainTestCases.entries()) {
-    if (!isRecord(testCase)) {
+    if (!Array.isArray(rawTests)) {
       diagnostics.push({
         kind: "fatal",
-        code: "malformed-test-case",
-        message: `Public or private test case ${index} is not an object`,
-        path: ["public_tests", index],
+        code: "malformed-test-collection",
+        message: `${collectionName} must be an array`,
+        path: [collectionName],
       });
       continue;
     }
 
-    if (asOptionalString(testCase.input) === undefined || asOptionalString(testCase.output) === undefined) {
-      diagnostics.push({
-        kind: "fatal",
-        code: "malformed-test-case",
-        message: `Test case ${index} is missing input or output`,
-        path: ["public_tests", index],
-      });
+    for (const [index, testCase] of rawTests.entries()) {
+      if (
+        !isRecord(testCase) ||
+        typeof testCase.input !== "string" ||
+        typeof testCase.output !== "string"
+      ) {
+        diagnostics.push({
+          kind: "fatal",
+          code: "malformed-test-case",
+          message: `${collectionName} test case ${index} must contain string input and output`,
+          path: [collectionName, index],
+        });
+      }
     }
   }
 
@@ -501,13 +506,24 @@ export function normalizeCodeContestsProblem(
   const allDiagnostics = [...diagnostics, ...validation.diagnostics];
   const warnings = allDiagnostics.filter((diagnostic) => diagnostic.kind === "warning");
   const unsupported = allDiagnostics.filter((diagnostic) => diagnostic.kind === "unsupported");
+  const validationHasErrors = allDiagnostics.some(
+    (diagnostic) =>
+      diagnostic.kind === "fatal" || diagnostic.kind === "unsupported"
+  );
+  const combinedValidation = validation.success && !validationHasErrors
+    ? {
+        success: true as const,
+        problem: validation.problem,
+        diagnostics: allDiagnostics,
+      }
+    : { success: false as const, diagnostics: allDiagnostics };
 
   const result: CodeContestsNormalizationResult = {
     draft,
     diagnostics: allDiagnostics,
     warnings,
     unsupported,
-    validation,
+    validation: combinedValidation,
   };
 
   return result;

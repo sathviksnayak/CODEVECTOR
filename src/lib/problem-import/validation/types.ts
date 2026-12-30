@@ -9,6 +9,7 @@ export type ProblemValidationCategory =
   | "STRUCTURAL"
   | "COMPATIBILITY"
   | "TEST_QUALITY"
+  | "SOURCE_METADATA"
   | "REFERENCE_SOLUTION";
 
 export type ProblemEligibility = "READY" | "UNSUPPORTED" | "REJECTED";

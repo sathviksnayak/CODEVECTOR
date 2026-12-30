@@ -16,6 +16,11 @@ async function getProblems() {
     orderBy: {
       id: "asc",
     },
+    select: {
+      id: true,
+      title: true,
+      difficulty: true,
+    },
   });
   return data
 }

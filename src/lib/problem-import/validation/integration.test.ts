@@ -9,28 +9,25 @@ const SAMPLE_RECORD = JSON.parse(
 ) as Record<string, unknown>;
 
 describe("CodeContests adapter validation integration", () => {
-  it("preserves the extracted sample and reports it as unsupported, not READY", () => {
+  it("preserves the extracted sample and exact byte limit", () => {
     const normalized = normalizeCodeContestsProblem(SAMPLE_RECORD);
     assert.ok(normalized.draft);
-    assert.equal(normalized.validation.success, false);
-    assert.ok(
-      normalized.validation.diagnostics.some(
-        (diagnostic) => diagnostic.code === "memory-limit-precision"
-      )
-    );
+    assert.equal(normalized.validation.success, true);
 
     const report = validateProblemDraft(normalized.draft);
-    assert.equal(report.eligibility, "UNSUPPORTED");
+    assert.equal(report.eligibility, "READY");
     assert.equal(
       report.structural.valid,
       true
     );
+    assert.equal(normalized.draft.resourceLimits.memoryLimitBytes, 512_000_000);
     assert.ok(
-      report.compatibility.diagnostics.some(
-        (diagnostic) => diagnostic.code === "memory-limit-precision"
+      report.diagnostics.some(
+        (diagnostic) =>
+          diagnostic.code === "missing-license" &&
+          diagnostic.category === "SOURCE_METADATA"
       )
     );
-    assert.ok(report.diagnostics.some((diagnostic) => diagnostic.code === "missing-license"));
     assert.equal(normalized.draft.statement.content, SAMPLE_RECORD.description);
     assert.deepEqual(
       normalized.draft.tests.map((test) => test.visibility),

@@ -76,17 +76,12 @@ describe("validateCodeVectorProblem", () => {
     assert.equal(validateCodeVectorProblem(problem).success, false);
   });
 
-  it("reports a byte limit that cannot be represented as whole MiB", () => {
+  it("accepts an exact byte limit that is not a whole MiB", () => {
     const problem = validProblem();
     problem.resourceLimits.memoryLimitBytes = 512_000_000;
     const result = validateCodeVectorProblem(problem);
 
-    assert.equal(result.success, false);
-    assert.ok(
-      result.diagnostics.some(
-        (diagnostic) => diagnostic.code === "memory-limit-precision"
-      )
-    );
+    assert.equal(result.success, true);
   });
 
   it("rejects an empty test collection", () => {

@@ -42,7 +42,12 @@ export default async function EditProblemPage({
           Edit Problem
         </h1>
 
-        <EditProblemForm problem={problem} />
+        <EditProblemForm
+          problem={{
+            ...problem,
+            memoryLimitBytes: problem.memoryLimitBytes?.toString() ?? null,
+          }}
+        />
       </div>
     </main>
   );

@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { getUser } from "@/lib/getUser";
+import { serializeProblemMemoryLimitBytes } from "@/lib/judge-memory-limit";
 
 export async function PUT(
   req: Request,
@@ -238,7 +239,15 @@ export async function PUT(
     // Response
     // -----------------------------
 
-    return Response.json(updatedContest);
+    return Response.json(
+      updatedContest && {
+        ...updatedContest,
+        problems: updatedContest.problems.map((contestProblem) => ({
+          ...contestProblem,
+          problem: serializeProblemMemoryLimitBytes(contestProblem.problem),
+        })),
+      }
+    );
   } catch (error) {
     console.error(
       "UPDATE CONTEST ERROR:",

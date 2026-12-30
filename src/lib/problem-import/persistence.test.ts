@@ -139,7 +139,14 @@ function createFakeDatabase(): {
       },
     },
     problemSourceMapping: {
-      findUnique: async () => state.mapping ?? null,
+      findUnique: async () => state.mapping
+        ? {
+            ...state.mapping,
+            problem: {
+              publicationStatus: state.problem?.publicationStatus,
+            },
+          }
+        : null,
       create: async (args: { data: Record<string, unknown> }) => {
         state.mapping = {
           id: "mapping-1",
@@ -234,6 +241,10 @@ describe("problem import persistence", () => {
     assert.equal(result.eligibility, "READY");
     assert.equal(result.problemId, 7);
     assert.equal(fake.state.problem?.publicationStatus, "DRAFT");
+    assert.equal(
+      fake.state.problem?.memoryLimitBytes,
+      BigInt(validProblem().resourceLimits.memoryLimitBytes)
+    );
     assert.equal(fake.state.tests.length, 3);
     assert.equal(fake.state.tests[0].input, "1\n");
     assert.equal(fake.state.tests[0].ordinal, 0);
@@ -249,6 +260,24 @@ describe("problem import persistence", () => {
       rejectedRecords: 0,
       skippedRecords: 0,
     });
+
+  });
+
+  it("persists exact source byte limits without deriving or rounding legacy MiB", async () => {
+    for (const bytes of [128_000_000, 256_000_000, 512_000_000]) {
+      const fake = createFakeDatabase();
+      const draft = validProblem();
+      draft.resourceLimits.memoryLimitBytes = bytes;
+
+      const result = await persistProblemImportRecord(
+        inputFor(draft),
+        fake.database
+      );
+
+      assert.equal(result.status, "IMPORTED");
+      assert.equal(fake.state.problem?.memoryLimitBytes, BigInt(bytes));
+      assert.equal(fake.state.problem?.memoryLimit, undefined);
+    }
   });
 
   it("replays the same batch record without duplicating tests or counters", async () => {
@@ -312,6 +341,9 @@ describe("problem import persistence", () => {
     const firstDraft = validProblem();
     await persistProblemImportRecord(inputFor(firstDraft), fake.database);
     fake.state.problem!.publicationStatus = "REVIEW";
+    fake.state.problem!.reviewStatus = "APPROVED";
+    fake.state.problem!.reviewRevision = 4;
+    fake.state.problem!.reviewedRevision = 4;
 
     const changedDraft = {
       ...validProblem(),
@@ -326,9 +358,39 @@ describe("problem import persistence", () => {
     assert.equal(result.status, "IMPORTED");
     assert.equal(fake.state.problem?.title, "Updated source title");
     assert.equal(fake.state.problem?.publicationStatus, "REVIEW");
+    assert.equal(fake.state.problem?.reviewStatus, "UNREVIEWED");
+    assert.equal(fake.state.problem?.reviewedRevision, null);
+    assert.deepEqual(fake.state.problem?.reviewRevision, { increment: 1 });
+    assert.equal(
+      fake.state.problem?.memoryLimitBytes,
+      BigInt(changedDraft.resourceLimits.memoryLimitBytes)
+    );
     assert.equal(fake.state.tests.length, 1);
     assert.equal(fake.state.tests[0].input, "1\n");
     assert.equal(fake.state.batchCounters.successfulRecords, 2);
+  });
+
+  it("does not apply changed source content to a published problem", async () => {
+    const fake = createFakeDatabase();
+    const firstDraft = validProblem();
+    await persistProblemImportRecord(inputFor(firstDraft), fake.database);
+    fake.state.problem!.publicationStatus = "PUBLISHED";
+    const originalHash = fake.state.mapping?.payloadHash;
+    const changedDraft = {
+      ...validProblem(),
+      title: "Changed after publication",
+    };
+
+    const result = await persistProblemImportRecord(
+      inputFor(changedDraft, 1),
+      fake.database
+    );
+
+    assert.equal(result.status, "SKIPPED");
+    assert.equal(fake.state.problem?.title, firstDraft.title);
+    assert.equal(fake.state.problem?.publicationStatus, "PUBLISHED");
+    assert.equal(fake.state.mapping?.payloadHash, originalHash);
+    assert.equal(fake.state.tests.length, 3);
   });
 
   it("does not overwrite manually managed problems when a source changes", async () => {
@@ -351,6 +413,10 @@ describe("problem import persistence", () => {
 
     assert.equal(result.status, "SKIPPED");
     assert.equal(fake.state.problem?.title, "Admin-edited title");
+    assert.equal(
+      fake.state.problem?.memoryLimitBytes,
+      BigInt(validProblem().resourceLimits.memoryLimitBytes)
+    );
     assert.equal(fake.state.tests.length, 3);
     assert.equal(fake.state.batchCounters.skippedRecords, 1);
   });
@@ -358,7 +424,7 @@ describe("problem import persistence", () => {
   it("records unsupported inputs without creating problems", async () => {
     const fake = createFakeDatabase();
     const draft: CodeVectorProblemDraft = validProblem();
-    draft.resourceLimits.memoryLimitBytes = 257 * 1024 * 1024 + 1;
+    draft.tests[0].input = "x".repeat(64 * 1024 + 1);
     const result = await persistProblemImportRecord(
       inputFor(draft),
       fake.database
@@ -374,7 +440,7 @@ describe("problem import persistence", () => {
   it("completes a batch with errors when any record is not ready", async () => {
     const fake = createFakeDatabase();
     const draft: CodeVectorProblemDraft = validProblem();
-    draft.resourceLimits.memoryLimitBytes = 257 * 1024 * 1024 + 1;
+    draft.tests[0].input = "x".repeat(64 * 1024 + 1);
     await persistProblemImportRecord(inputFor(draft), fake.database);
 
     const batch = await completeProblemImportBatch(

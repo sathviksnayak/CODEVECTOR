@@ -55,8 +55,10 @@ separate from Prisma.
    reports `COMPLETED_WITH_ERRORS` when any record was failed, unsupported, or
    rejected.
 
-Canonical memory limits are stored as whole MiB only, with no rounding. Test
-inputs and outputs remain exact strings. The legacy `example` field is derived
+Canonical memory limits are stored as exact bytes in the optional
+`Problem.memoryLimitBytes` field; legacy/manual `Problem.memoryLimit` remains
+whole MiB and is unchanged. Test inputs and outputs remain exact strings. The
+legacy `example` field is derived
 from the first visible sample test; the full statement and separated input /
 output formats are stored independently.
 
@@ -73,6 +75,12 @@ The migration adds enums, nullable/defaulted columns, indexes, tables, and
 foreign keys. Existing problems receive `PUBLISHED`; existing test cases get
 `MANUAL` origin and a null ordinal. It does not drop or rewrite existing
 columns, tables, rows, or migration history.
+
+The additive exact-memory migration is
+`prisma/migrations/20261105132947_add_problem_exact_memory_limit_bytes/migration.sql`.
+It adds nullable `Problem.memoryLimitBytes BIGINT`; existing rows remain `NULL`
+and all existing `memoryLimit` values are unchanged. The migration is generated
+and reviewed but is not applied by this implementation.
 
 The persistence tests use an in-memory Prisma transaction double. They cover
 batch/source creation, unpublished creation, exact test ordering/visibility,

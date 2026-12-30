@@ -1,5 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { getUser } from "@/lib/getUser";
+import { createJudgeMemoryLimitPayload } from "@/lib/judge-memory-limit";
+import { redactHiddenTestResults } from "@/lib/problem-review";
 
 export async function POST(req: Request) {
   const submittedAt = new Date();
@@ -123,6 +125,20 @@ export async function POST(req: Request) {
     );
   }
 
+  const memoryLimitPayload = createJudgeMemoryLimitPayload(
+    problem.memoryLimit,
+    problem.memoryLimitBytes
+  );
+  if (!memoryLimitPayload.ok) {
+    console.error(
+      `Invalid memory limit configured for problem ${problem.id}: ${memoryLimitPayload.error}`
+    );
+    return Response.json(
+      { error: "Problem has an invalid configured memory limit" },
+      { status: 500 }
+    );
+  }
+
   /*
    * Send submission to judge server.
    */
@@ -162,7 +178,7 @@ export async function POST(req: Request) {
           code,
           testCases: formattedTestCases,
           timeLimit: problem.timeLimit,
-          memoryLimit: problem.memoryLimit,
+          ...memoryLimitPayload.payload,
         }),
       }
     );
@@ -176,20 +192,9 @@ export async function POST(req: Request) {
       );
     }
 
-    result.results = result.results.map(
-      (testResult: any, index: number) => {
-        if (!problem.testCases[index]?.isHidden) {
-          return testResult;
-        }
-
-        return {
-          ...testResult,
-          input: "",
-          expectedOutput: "",
-          actualOutput: "",
-          stderr: "",
-        };
-      }
+    result.results = redactHiddenTestResults(
+      result.results,
+      problem.testCases.map((testCase) => testCase.isHidden)
     );
 
   } catch (error) {
@@ -215,8 +220,7 @@ export async function POST(req: Request) {
       : result.allPassed
       ? "AC"
       : result.results.find(
-          (r: any) =>
-            r.verdict !== "AC"
+          (r: { verdict?: string }) => r.verdict !== "AC"
         )?.verdict ?? "WA";
 
   /*

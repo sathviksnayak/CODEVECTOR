@@ -4,6 +4,7 @@ import path from "path";
 import fs from "fs/promises";
 import crypto from "crypto";
 import "dotenv/config";
+import { isValidExactMemoryLimitBytes } from "./memory-limits.js";
 
 
 const app = express();
@@ -56,7 +57,7 @@ app.post("/execute", async (req, res) => {
   let jobDir: string | null = null;
 
   try {
-    const { code, testCases, timeLimit, memoryLimit } = req.body;
+    const { code, testCases, timeLimit, memoryLimit, memoryLimitBytes } = req.body;
 
     if (typeof code !== "string" || !Array.isArray(testCases)) {
       return res.status(400).json({ error: "Invalid request" });
@@ -114,6 +115,15 @@ app.post("/execute", async (req, res) => {
       }
     }
 
+    if (
+      memoryLimitBytes !== undefined &&
+      !isValidExactMemoryLimitBytes(memoryLimitBytes)
+    ) {
+      return res.status(400).json({
+        error: "memoryLimitBytes must be a safe integer within the supported byte range",
+      });
+    }
+
     const tempDir = path.join(process.cwd(), "temp");
     await fs.mkdir(tempDir, { recursive: true });
 
@@ -131,7 +141,7 @@ app.post("/execute", async (req, res) => {
       jobDir,
       sourceFileName,
       testCases,
-      { timeLimit, memoryLimit }
+      { timeLimit, memoryLimit, memoryLimitBytes }
     );
 
     return res.json(result);

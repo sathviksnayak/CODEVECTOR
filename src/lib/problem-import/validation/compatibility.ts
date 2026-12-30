@@ -95,7 +95,6 @@ export function validateJudgeCompatibility(
     Number.isFinite(memoryLimitBytes) &&
     memoryLimitBytes > 0
   ) {
-    const memoryLimitMiB = memoryLimitBytes / BYTES_PER_MIB;
     if (
       memoryLimitBytes < JUDGE_LIMITS.minimumMemoryMiB * BYTES_PER_MIB ||
       memoryLimitBytes > JUDGE_LIMITS.maximumMemoryMiB * BYTES_PER_MIB
@@ -107,11 +106,11 @@ export function validateJudgeCompatibility(
         ["resourceLimits", "memoryLimitBytes"],
         { actualBytes: memoryLimitBytes }
       );
-    } else if (!Number.isInteger(memoryLimitBytes) || !Number.isInteger(memoryLimitMiB)) {
+    } else if (!Number.isSafeInteger(memoryLimitBytes)) {
       addUnsupported(
         diagnostics,
         "memory-limit-precision",
-        "The byte limit cannot be represented exactly as an integer MiB limit",
+        "The byte limit must be a positive safe integer",
         ["resourceLimits", "memoryLimitBytes"],
         { actualBytes: memoryLimitBytes }
       );
@@ -177,13 +176,13 @@ export function validateJudgeCompatibility(
       validTestCases.length === input.tests.length &&
       typeof timeLimitMs === "number" &&
       typeof memoryLimitBytes === "number" &&
-      Number.isInteger(memoryLimitBytes / BYTES_PER_MIB)
+      Number.isSafeInteger(memoryLimitBytes)
     ) {
       const requestBody = JSON.stringify({
         code: "",
         testCases: validTestCases,
         timeLimit: timeLimitMs,
-        memoryLimit: memoryLimitBytes / BYTES_PER_MIB,
+        memoryLimitBytes,
       });
       const requestBytes = UTF8_ENCODER.encode(requestBody).byteLength;
 

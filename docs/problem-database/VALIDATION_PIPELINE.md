@@ -23,9 +23,11 @@ records in input order, retains diagnostics, does not mutate inputs, and
 continues after malformed entries.
 
 Every diagnostic has a stable code, severity (`ERROR`, `WARNING`, or `INFO`),
-category (`STRUCTURAL`, `COMPATIBILITY`, `TEST_QUALITY`, or
+category (`STRUCTURAL`, `COMPATIBILITY`, `TEST_QUALITY`, `SOURCE_METADATA`, or
 `REFERENCE_SOLUTION`), a message, and optional field path and JSON-safe
-metadata.
+metadata. `SOURCE_METADATA` identifies provenance or source-field observations
+such as a missing license or external ID; it is not a judge-compatibility
+warning and does not change eligibility.
 
 ## Eligibility and precedence
 
@@ -64,8 +66,8 @@ Compatibility limits are derived from `judge-server/src/server.ts` and
   exceeds this limit are unsupported; payloads near it warn because source
   code also consumes request space.
 - Time limits from 100 through 10,000 ms.
-- Memory limits from 16 through 512 MiB, represented exactly as whole MiB.
-  Byte values that cannot be converted exactly are unsupported, never rounded.
+- Memory limits from 16 through 512 MiB. Canonical and exact-byte judge
+  requests preserve safe integer byte values without conversion or rounding.
 - Interactive mode, special checkers, and file-based I/O are unsupported.
 
 The canonical model does not carry a required programming language. Callers may

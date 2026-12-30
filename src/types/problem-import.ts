@@ -232,7 +232,6 @@ const problemDraftSchema = z.strictObject({
 
 const MAX_TEST_CASES = 100;
 const MAX_TEST_VALUE_BYTES = 64 * 1024;
-const BYTES_PER_MIB = 1024 * 1024;
 
 export function validateCodeVectorProblem(
   input: unknown
@@ -289,16 +288,6 @@ export function validateCodeVectorProblem(
       });
     }
   });
-
-  if (problem.resourceLimits.memoryLimitBytes % BYTES_PER_MIB !== 0) {
-    diagnostics.push({
-      kind: "unsupported",
-      code: "memory-limit-precision",
-      message:
-        "The current judge accepts whole MiB limits; this byte limit cannot be represented without rounding",
-      path: ["resourceLimits", "memoryLimitBytes"],
-    });
-  }
 
   if (
     problem.provenance.kind === "imported" &&

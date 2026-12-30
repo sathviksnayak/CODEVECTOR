@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { prisma } from "@/lib/prisma";
+import { getUser } from "@/lib/getUser";
 
 const SYSTEM_PROMPT = `
 You are an expert competitive programming mentor.
@@ -200,7 +201,23 @@ export async function POST(
 
   try {
     // --------------------------------------------------
-    // 1. Get submission ID
+    // 1. Authenticate caller
+    // --------------------------------------------------
+
+    const user = await getUser();
+
+    if (!user) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Unauthorized",
+        },
+        { status: 401 }
+      );
+    }
+
+    // --------------------------------------------------
+    // 2. Get submission ID
     // --------------------------------------------------
 
     const { submissionId } = await params;
@@ -242,7 +259,25 @@ export async function POST(
     }
 
     // --------------------------------------------------
-    // 3. Only analyze accepted submissions
+    // 3. Check submission ownership or admin role
+    // --------------------------------------------------
+
+    if (
+      submission.userId !== user.id &&
+      user.role !== "ADMIN" &&
+      user.role !== "SUPERADMIN"
+    ) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Forbidden",
+        },
+        { status: 403 }
+      );
+    }
+
+    // --------------------------------------------------
+    // 4. Only analyze accepted submissions
     // --------------------------------------------------
 
     if (submission.verdict !== "AC") {
@@ -733,6 +768,19 @@ export async function GET(
   { params }: { params: Promise<{ submissionId: string }> }
 ) {
   try {
+    // Authenticate caller
+    const user = await getUser();
+
+    if (!user) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Unauthorized",
+        },
+        { status: 401 }
+      );
+    }
+
     const { submissionId } = await params;
 
     const id = Number(submissionId);
@@ -745,6 +793,39 @@ export async function GET(
           received: submissionId,
         },
         { status: 400 }
+      );
+    }
+
+    const submission = await prisma.submission.findUnique({
+      where: {
+        id,
+      },
+      select: {
+        userId: true,
+      },
+    });
+
+    if (!submission) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Submission not found",
+        },
+        { status: 404 }
+      );
+    }
+
+    if (
+      submission.userId !== user.id &&
+      user.role !== "ADMIN" &&
+      user.role !== "SUPERADMIN"
+    ) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Forbidden",
+        },
+        { status: 403 }
       );
     }
 

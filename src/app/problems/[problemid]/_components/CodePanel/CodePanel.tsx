@@ -1,5 +1,6 @@
 "use client";
 
+import Editor from "@monaco-editor/react";
 import {
   useEffect,
   useRef,
@@ -713,15 +714,28 @@ export default function CodePanel({
       </div>
 
       {/* Code editor */}
-      <textarea
-        value={code}
-        onChange={(e) =>
-          setCode(e.target.value)
-        }
-        className="flex-1 resize-none bg-black p-4 font-mono text-sm text-white outline-none"
-        placeholder="Write your code here..."
-        spellCheck={false}
-      />
+      <div className="min-h-0 flex-1 overflow-hidden bg-black">
+        <Editor
+          height="100%"
+          language={language === "CPP" ? "cpp" : "plaintext"}
+          theme="vs-dark"
+          value={code}
+          onChange={(value) => setCode(value ?? "")}
+          loading={
+            <div className="flex h-full items-center justify-center bg-black text-sm text-gray-400">
+              Loading editor...
+            </div>
+          }
+          options={{
+            lineNumbers: "on",
+            minimap: { enabled: false },
+            fontSize: 14,
+            scrollBeyondLastLine: false,
+            automaticLayout: true,
+            tabSize: 4,
+          }}
+        />
+      </div>
 
       {/* Results */}
       <div className="max-h-64 space-y-3 overflow-y-auto border-t border-gray-700 p-3">

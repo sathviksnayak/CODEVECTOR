@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getUser } from "@/lib/getUser";
-import { generateHint } from "@/lib/ai/generatehint";
+import {
+  generateHint,
+  HINT_SERVICE_BUSY_MESSAGE,
+  HintServiceBusyError,
+} from "@/lib/ai/generatehint";
 
 export async function GET(req: Request) {
   try {
@@ -205,6 +209,13 @@ if (submission.userId !== user.id) {
       "Hint generation error:",
       error
     );
+
+    if (error instanceof HintServiceBusyError) {
+      return NextResponse.json(
+        { error: HINT_SERVICE_BUSY_MESSAGE },
+        { status: 503 }
+      );
+    }
 
     return NextResponse.json(
       { error: "Failed to generate hint" },

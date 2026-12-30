@@ -1,10 +1,125 @@
-import { exec } from "child_process";
+import { exec, execFile } from "child_process";
+import crypto from "crypto";
 import { promisify } from "util";
 import path from "path";
 import fs from "fs/promises";
 import { resolveMemoryLimit } from "./memory-limits.js";
 
 const execAsync = promisify(exec);
+const execFileAsync = promisify(execFile);
+
+export const COMPILE_MEMORY_LIMIT_MIB = 512;
+export const COMPILE_TIMEOUT_SECONDS = 15;
+export const COMPILE_TIMEOUT_MS = COMPILE_TIMEOUT_SECONDS * 1000;
+export const COMPILE_HOST_TIMEOUT_MS = COMPILE_TIMEOUT_MS + 5000;
+export const COMPILE_MEMORY_ARGS = resolveMemoryLimit({
+  memoryLimit: COMPILE_MEMORY_LIMIT_MIB,
+}).dockerArguments.split(" ");
+
+export interface CompileErrorLike {
+  code?: number | string | null;
+  signal?: NodeJS.Signals | string | null;
+  killed?: boolean;
+  stderr?: string;
+  message?: string;
+}
+
+export interface ExecuteCppDeps {
+  execFileFn?: (
+    file: string,
+    args: readonly string[],
+    options: { timeout?: number; maxBuffer?: number }
+  ) => Promise<{ stdout: string; stderr: string }>;
+  execFn?: (
+    command: string,
+    options: { timeout?: number; maxBuffer?: number }
+  ) => Promise<{ stdout: string; stderr: string }>;
+  createContainerName?: () => string;
+}
+
+export function buildCompileArgs(
+  jobDir: string,
+  sourceFileName: string,
+  executableName: string,
+  containerName: string
+): string[] {
+  return [
+    "run",
+    "--rm",
+    "--name",
+    containerName,
+    "--network",
+    "none",
+    ...COMPILE_MEMORY_ARGS,
+    "--cpus=1",
+    "--pids-limit=64",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "-v",
+    `${jobDir}:/app`,
+    "-w",
+    "/app",
+    "gcc:16.1.0",
+    "bash",
+    "-c",
+    `timeout -k 2s ${COMPILE_TIMEOUT_SECONDS}s g++ ${sourceFileName} -O2 -std=c++17 -o ${executableName}`,
+  ];
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function sanitizeCompileStderr(stderr: string, jobDir: string): string {
+  let cleaned = stderr.replace(/^Command failed:.*(?:\r?\n)?/gim, "");
+
+  if (jobDir) {
+    const variants = new Set([
+      jobDir,
+      jobDir.replace(/\\/g, "/"),
+      jobDir.replace(/\//g, "\\"),
+    ]);
+
+    for (const variant of variants) {
+      if (variant.length > 0) {
+        cleaned = cleaned.replace(
+          new RegExp(escapeRegExp(variant), "gi"),
+          ""
+        );
+      }
+    }
+  }
+
+  return cleaned.trim();
+}
+
+export function formatCompileError(
+  error: CompileErrorLike,
+  jobDir: string
+): string {
+  if (error.code === 124 || error.killed === true) {
+    return `Compilation timed out after ${COMPILE_TIMEOUT_SECONDS} seconds.`;
+  }
+
+  if (error.code === 137) {
+    return `Compilation was killed (likely exceeded the ${COMPILE_MEMORY_LIMIT_MIB} MiB memory limit).`;
+  }
+
+  if (typeof error.signal === "string" && error.signal.length > 0) {
+    return `Compilation was killed (${error.signal}).`;
+  }
+
+  const stderr =
+    typeof error.stderr === "string"
+      ? sanitizeCompileStderr(error.stderr, jobDir)
+      : "";
+
+  if (stderr.length > 0) {
+    return stderr;
+  }
+
+  return "Compilation failed.";
+}
 
 export interface TestCase {
   input: string;
@@ -46,8 +161,15 @@ export async function executeCppWithTestCases(
   jobDir: string,
   sourceFileName: string, // e.g. "submission.cpp" — relative to jobDir
   testCases: TestCase[],
-  constraints: RunConstraints = {}
+  constraints: RunConstraints = {},
+  deps: ExecuteCppDeps = {}
 ) {
+  const execFileFn = deps.execFileFn ?? execFileAsync;
+  const execFn = deps.execFn ?? execAsync;
+  const createContainerName =
+    deps.createContainerName ??
+    (() => `judge-compile-${crypto.randomUUID()}`);
+
   const timeLimitMs = constraints.timeLimit ?? 2000;
   const memory = resolveMemoryLimit(constraints);
   const timeLimitSeconds = timeLimitMs / 1000;
@@ -61,27 +183,41 @@ export async function executeCppWithTestCases(
   // measurement, which plain gcc:16.1.0 doesn't ship. Build this
   // once with judge.Dockerfile. Compile stage doesn't need it.
   const runImage = "cpp-judge:16.1.0";
+  const compileContainerName = createContainerName();
   /*
-   * Compile
+   * Compile (fixed 512 MiB limit so g++ is not killed on low-limit problems)
    */
   try {
-    const compileCommand =
-      `docker run --rm ` +
-      `--network none ` +
-      `${memory.dockerArguments} ` +
-      `--cpus=1 ` +
-      `--pids-limit=64 ` +
-      `--cap-drop=ALL ` +
-      `--security-opt=no-new-privileges ` +
-      `-v "${jobDir}:/app" ` +
-      `-w /app ` +
-      `gcc:16.1.0 ` +
-      `bash -c "g++ ${sourceFileName} -O2 -std=c++17 -o ${executableName}"`;
+    const compileArgs = buildCompileArgs(
+      jobDir,
+      sourceFileName,
+      executableName,
+      compileContainerName
+    );
 
-    await execAsync(compileCommand, { timeout: 15000 });
-  } catch (error: any) {
+    await execFileFn("docker", compileArgs, {
+      timeout: COMPILE_HOST_TIMEOUT_MS,
+      maxBuffer: MAX_OUTPUT_BYTES,
+    });
+  } catch (error: unknown) {
+    const compileError = (error ?? {}) as CompileErrorLike;
+
+    // Ensure the compile container is removed even if host timeout killed
+    // the docker CLI client before `--rm` could clean it up.
+    if (
+      compileError.killed === true ||
+      compileError.code === 124 ||
+      compileError.code === 137 ||
+      (typeof compileError.signal === "string" &&
+        compileError.signal.length > 0)
+    ) {
+      await execFileFn("docker", ["rm", "-f", compileContainerName], {
+        timeout: 5000,
+      }).catch(() => {});
+    }
+
     return {
-      compileError: error.stderr || error.message || "Compilation failed",
+      compileError: formatCompileError(compileError, jobDir),
       results: [],
       allPassed: false,
       executionTime: null,
@@ -127,7 +263,7 @@ export async function executeCppWithTestCases(
       `"`;
 
     try {
-      const { stdout, stderr } = await execAsync(runCommand, {
+      const { stdout, stderr } = await execFn(runCommand, {
         timeout: timeLimitMs + 5000,
         maxBuffer: MAX_OUTPUT_BYTES,
       });

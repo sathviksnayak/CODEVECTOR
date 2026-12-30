@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "postinstall": "prisma generate",
-    "start": "next start"
+    "start": "next start",
+    "worker": "tsx --env-file=.env src/worker/submission-worker.ts"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",

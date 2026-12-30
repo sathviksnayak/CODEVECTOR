@@ -86,6 +86,9 @@ model Submission {
   verdict       Verdict?
   executionTime Int?
   memoryUsed    Int?
+  compileError  String?
+  testResults   Json?
+  errorMessage  String?
   userId        Int
   problemId     Int
   contestId     Int?
@@ -304,6 +307,7 @@ enum ProblemImportEligibility {
 
 enum Verdict {
   PENDING
+  JUDGING
   AC
   WA
   TLE

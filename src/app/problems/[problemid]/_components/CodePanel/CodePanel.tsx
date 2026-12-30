@@ -2,9 +2,20 @@
 
 import {
   useEffect,
+  useRef,
   useState,
 } from "react";
 import type { ReactNode } from "react";
+
+const SUBMISSION_POLL_INTERVAL_MS = 1000;
+const SUBMISSION_POLL_TIMEOUT_MS = 120_000;
+const MAX_CONSECUTIVE_POLL_ERRORS = 3;
+
+function isNonTerminalVerdict(
+  verdict: string | null | undefined
+): verdict is "PENDING" | "JUDGING" {
+  return verdict === "PENDING" || verdict === "JUDGING";
+}
 
 type TestResult = {
   verdict: string;
@@ -38,6 +49,9 @@ export default function CodePanel({
   const [submissionCompileError, setSubmissionCompileError] =
     useState<string | null>(null);
 
+  const [submissionVerdict, setSubmissionVerdict] =
+    useState<string | null>(null);
+
   const [error, setError] =
     useState<string | null>(null);
 
@@ -46,6 +60,27 @@ export default function CodePanel({
 
   const [isSubmitting, setIsSubmitting] =
     useState(false);
+
+  const pollTimerRef = useRef<number | null>(null);
+  const pollAbortRef = useRef<AbortController | null>(null);
+
+  const stopPolling = () => {
+    if (pollTimerRef.current !== null) {
+      window.clearTimeout(pollTimerRef.current);
+      pollTimerRef.current = null;
+    }
+
+    if (pollAbortRef.current) {
+      pollAbortRef.current.abort();
+      pollAbortRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      stopPolling();
+    };
+  }, []);
 
   // AI hint state
   const [submissionId, setSubmissionId] =
@@ -147,12 +182,118 @@ export default function CodePanel({
   /*
    * SUBMIT
    */
+  const pollSubmissionStatus = (targetSubmissionId: number) => {
+    const startedAt = Date.now();
+    let consecutiveErrors = 0;
+
+    const scheduleNextPoll = () => {
+      pollTimerRef.current = window.setTimeout(
+        () => void pollOnce(),
+        SUBMISSION_POLL_INTERVAL_MS
+      );
+    };
+
+    const pollOnce = async () => {
+      if (Date.now() - startedAt > SUBMISSION_POLL_TIMEOUT_MS) {
+        stopPolling();
+        setIsSubmitting(false);
+        setError(
+          `Submission #${targetSubmissionId} is still being judged. Check your Submissions tab shortly.`
+        );
+        return;
+      }
+
+      const controller = new AbortController();
+      pollAbortRef.current = controller;
+
+      try {
+        const response = await fetch(
+          `/api/submissions/${targetSubmissionId}`,
+          {
+            cache: "no-store",
+            signal: controller.signal,
+          }
+        );
+
+        if (!response.ok) {
+          const data = await response.json().catch(() => ({}));
+          if (response.status >= 400 && response.status < 500) {
+            stopPolling();
+            setIsSubmitting(false);
+            setError(
+              data.error ||
+                `Failed to fetch submission status (${response.status})`
+            );
+            return;
+          }
+
+          throw new Error(
+            data.error || `Server error (${response.status})`
+          );
+        }
+
+        consecutiveErrors = 0;
+        const data = await response.json();
+        const verdict: string | null = data.verdict ?? null;
+        setSubmissionVerdict(verdict);
+
+        if (isNonTerminalVerdict(verdict)) {
+          scheduleNextPoll();
+          return;
+        }
+
+        stopPolling();
+        setIsSubmitting(false);
+
+        if (verdict === null) {
+          setSubmissionCompileError(null);
+          setSubmissionResults(null);
+          setError(
+            data.errorMessage ||
+              "Judging failed due to a server error. Please try again."
+          );
+          return;
+        }
+
+        setSubmissionCompileError(
+          data.compileError ?? null
+        );
+        setSubmissionResults(
+          Array.isArray(data.results) ? data.results : []
+        );
+      } catch (err) {
+        if (controller.signal.aborted) {
+          return;
+        }
+
+        consecutiveErrors += 1;
+        if (consecutiveErrors >= MAX_CONSECUTIVE_POLL_ERRORS) {
+          stopPolling();
+          setIsSubmitting(false);
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Lost connection while waiting for submission verdict."
+          );
+          return;
+        }
+
+        scheduleNextPoll();
+      }
+    };
+
+    scheduleNextPoll();
+  };
+
   const handleSubmit = async () => {
+    stopPolling();
     setError(null);
     setSubmissionCompileError(null);
     setSubmissionResults(null);
+    setSubmissionVerdict(null);
     setSubmissionId(null);
     setIsSubmitting(true);
+    setActiveTab("results");
 
     try {
       const response = await fetch("/api/submissions", {
@@ -175,27 +316,39 @@ export default function CodePanel({
           data.error ||
             `Submission failed (${response.status})`
         );
+        setIsSubmitting(false);
         return;
       }
 
-      setSubmissionId(
-        data.submissionId ?? null
-      );
+      const newSubmissionId: number | null =
+        typeof data.submissionId === "number"
+          ? data.submissionId
+          : null;
+
+      setSubmissionId(newSubmissionId);
+
+      const initialVerdict: string | null =
+        data.verdict ?? null;
+      setSubmissionVerdict(initialVerdict);
+
+      if (newSubmissionId !== null && isNonTerminalVerdict(initialVerdict)) {
+        pollSubmissionStatus(newSubmissionId);
+        return;
+      }
 
       setSubmissionCompileError(
         data.compileError ?? null
       );
-
-      const results: TestResult[] =
-        data.results ?? [];
-
-      setSubmissionResults(results);
+      setSubmissionResults(
+        Array.isArray(data.results) ? data.results : []
+      );
+      setIsSubmitting(false);
     } catch {
       setError("Failed to submit code.");
       setSubmissionResults(null);
       setSubmissionCompileError(null);
+      setSubmissionVerdict(null);
       setSubmissionId(null);
-    } finally {
       setIsSubmitting(false);
     }
   };
@@ -549,7 +702,11 @@ export default function CodePanel({
             className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:opacity-50"
           >
             {isSubmitting
-              ? "Submitting..."
+              ? submissionVerdict === "JUDGING"
+                ? "Judging..."
+                : submissionVerdict === "PENDING"
+                  ? "Queued..."
+                  : "Submitting..."
               : "Submit"}
           </button>
         </div>
@@ -649,6 +806,14 @@ export default function CodePanel({
             {error && (
               <div className="text-sm text-red-400">
                 {error}
+              </div>
+            )}
+
+            {isNonTerminalVerdict(submissionVerdict) && (
+              <div className="rounded border border-blue-600 bg-blue-900/30 p-3 text-sm text-blue-300">
+                {submissionVerdict === "JUDGING"
+                  ? `Submission #${submissionId ?? ""}: Judging...`
+                  : `Submission #${submissionId ?? ""}: Queued for judging...`}
               </div>
             )}
 

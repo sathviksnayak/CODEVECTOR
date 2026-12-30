@@ -56,6 +56,10 @@ export default async function Page({
             className={`mt-2 text-xl font-semibold ${
               submission.verdict === "AC"
                 ? "text-green-400"
+                : submission.verdict === "JUDGING"
+                ? "text-blue-400"
+                : submission.verdict === "PENDING"
+                ? "text-gray-300"
                 : submission.verdict === "TLE"
                 ? "text-yellow-400"
                 : submission.verdict === "MLE"
@@ -63,8 +67,14 @@ export default async function Page({
                 : "text-red-400"
             }`}
           >
-            {submission.verdict}
+            {submission.verdict ?? "ERROR"}
           </p>
+
+          {submission.errorMessage && (
+            <p className="mt-2 text-sm text-red-400">
+              {submission.errorMessage}
+            </p>
+          )}
         </div>
 
         {/* Submission metadata */}

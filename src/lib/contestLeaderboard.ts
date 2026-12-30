@@ -79,6 +79,14 @@ export function calculateContestLeaderboard({
       continue;
     }
 
+    if (
+      submission.verdict === null ||
+      submission.verdict === "PENDING" ||
+      submission.verdict === "JUDGING"
+    ) {
+      continue;
+    }
+
     if (submission.verdict === "AC") {
       problemsForUser.set(submission.problemId, {
         solved: true,

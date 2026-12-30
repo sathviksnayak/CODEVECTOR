@@ -1,0 +1,8 @@
+-- AlterEnum
+ALTER TYPE "Verdict" ADD VALUE IF NOT EXISTS 'JUDGING';
+
+-- AlterTable
+ALTER TABLE "Submission"
+  ADD COLUMN IF NOT EXISTS "compileError" TEXT,
+  ADD COLUMN IF NOT EXISTS "testResults" JSONB,
+  ADD COLUMN IF NOT EXISTS "errorMessage" TEXT;

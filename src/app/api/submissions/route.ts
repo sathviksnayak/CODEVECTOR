@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { getUser } from "@/lib/getUser";
 import { createJudgeMemoryLimitPayload } from "@/lib/judge-memory-limit";
-import { redactHiddenTestResults } from "@/lib/problem-review";
+import { enqueueSubmissionJob } from "@/lib/submissions/queue";
 
 export async function POST(req: Request) {
   const submittedAt = new Date();
@@ -22,6 +22,21 @@ export async function POST(req: Request) {
     problemId,
     contestId,
   } = body;
+
+  if (typeof code !== "string" || !problemId || !language) {
+    return Response.json(
+      { error: "Missing code, language, or problemId" },
+      { status: 400 }
+    );
+  }
+
+  const parsedProblemId = Number(problemId);
+  if (!Number.isSafeInteger(parsedProblemId) || parsedProblemId <= 0) {
+    return Response.json(
+      { error: "Invalid problemId" },
+      { status: 400 }
+    );
+  }
 
   /*
    * Contest validation
@@ -86,7 +101,7 @@ export async function POST(req: Request) {
         where: {
           contestId_problemId: {
             contestId: contest.id,
-            problemId: Number(problemId),
+            problemId: parsedProblemId,
           },
         },
       });
@@ -103,18 +118,18 @@ export async function POST(req: Request) {
   }
 
   /*
-   * Get problem + test cases
+   * Verify problem is published and has a valid memory limit before enqueuing
    */
   const problem =
     await prisma.problem.findFirst({
       where: {
-        id: Number(problemId),
+        id: parsedProblemId,
         publicationStatus: "PUBLISHED",
       },
-      include: {
-        testCases: {
-          orderBy: [{ ordinal: "asc" }, { createdAt: "asc" }],
-        },
+      select: {
+        id: true,
+        memoryLimit: true,
+        memoryLimitBytes: true,
       },
     });
 
@@ -140,122 +155,62 @@ export async function POST(req: Request) {
   }
 
   /*
-   * Send submission to judge server.
+   * Save submission as PENDING
    */
-  let result;
+  const submission =
+    await prisma.submission.create({
+      data: {
+        code,
+        language,
+        problemId: parsedProblemId,
+        userId: payload.id,
+        verdict: "PENDING",
+        contestId: contestId
+          ? Number(contestId)
+          : null,
+        submittedAt,
+      },
+    });
 
+  /*
+   * Enqueue judging job (fails fast when Redis is unavailable)
+   */
   try {
-    const judgeUrl =
-      process.env.JUDGE_SERVER_URL ??
-      "http://localhost:4000";
-    const judgeSecret =
-      process.env.JUDGE_SERVER_SECRET;
-
-    if (!judgeSecret) {
-      return Response.json(
-        { error: "Judge server unavailable" },
-        { status: 503 }
-      );
-    }
-
-    const formattedTestCases =
-      problem.testCases.map((tc) => ({
-        input: tc.input,
-        expectedOutput: tc.output,
-      }));
-
-    const judgeResponse = await fetch(
-      `${judgeUrl}/execute`,
-      {
-        method: "POST",
-
-        headers: {
-          "Content-Type": "application/json",
-          "x-judge-secret": judgeSecret,
-        },
-
-        body: JSON.stringify({
-          code,
-          testCases: formattedTestCases,
-          timeLimit: problem.timeLimit,
-          ...memoryLimitPayload.payload,
-        }),
-      }
-    );
-
-    result = await judgeResponse.json();
-
-    if (!judgeResponse.ok) {
-      return Response.json(
-        result,
-        { status: judgeResponse.status }
-      );
-    }
-
-    result.results = redactHiddenTestResults(
-      result.results,
-      problem.testCases.map((testCase) => testCase.isHidden)
-    );
-
+    await enqueueSubmissionJob(submission.id);
   } catch (error) {
     console.error(
-      "Judge server error:",
+      `Failed to enqueue submission #${submission.id}:`,
       error
     );
 
+    try {
+      await prisma.submission.update({
+        where: { id: submission.id },
+        data: {
+          verdict: null,
+          errorMessage: "Failed to queue submission for judging",
+        },
+      });
+    } catch (updateError) {
+      console.error(
+        `Failed to mark submission #${submission.id} after enqueue error:`,
+        updateError
+      );
+    }
+
     return Response.json(
-      {
-        error: "Judge server unavailable",
-      },
+      { error: "Submission queue unavailable" },
       { status: 503 }
     );
   }
 
-  /*
-   * Determine final verdict.
-   */
-  const verdict =
-    result.compileError
-      ? "CE"
-      : result.allPassed
-      ? "AC"
-      : result.results.find(
-          (r: { verdict?: string }) => r.verdict !== "AC"
-        )?.verdict ?? "WA";
-
-  /*
-   * Save submission.
-   */
-const submission =
-  await prisma.submission.create({
-    data: {
-      code,
-      language,
-      problemId: Number(problemId),
-      userId: payload.id,
-      verdict,
-
-      executionTime:
-        result.executionTime,
-
-      memoryUsed:
-        result.memoryUsed,
-
-      contestId: contestId
-        ? Number(contestId)
-        : null,
-
-      submittedAt,
+  return Response.json(
+    {
+      submissionId: submission.id,
+      verdict: "PENDING",
     },
-  });
-
-return Response.json({
-  ...result,
-  submissionId: submission.id,
-  verdict,
-});
-
- 
+    { status: 202 }
+  );
 }
 
 export async function GET(req: Request) {

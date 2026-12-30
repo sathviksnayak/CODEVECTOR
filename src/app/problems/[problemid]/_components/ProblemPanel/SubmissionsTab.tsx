@@ -2,7 +2,7 @@ import Link from "next/link";
 
 type Submission = {
   id: number;
-  verdict: string;
+  verdict: string | null;
   aiAnalysis?: {
     status: string;
   } | null;
@@ -27,10 +27,16 @@ export default function SubmissionTab({
     );
   }
 
-  function verdictStyle(verdict: string) {
+  function verdictStyle(verdict: string | null) {
     switch (verdict) {
       case "AC":
         return "bg-green-500/10 text-green-400 border-green-500/20";
+
+      case "PENDING":
+        return "bg-gray-500/10 text-gray-300 border-gray-500/30";
+
+      case "JUDGING":
+        return "bg-blue-500/10 text-blue-400 border-blue-500/30";
 
       case "WA":
         return "bg-red-500/10 text-red-400 border-red-500/20";
@@ -90,7 +96,7 @@ export default function SubmissionTab({
                     submission.verdict
                   )}`}
                 >
-                  {submission.verdict}
+                  {submission.verdict ?? "ERROR"}
                 </span>
 
                 {/* AI Analysis */}
